@@ -1,0 +1,10 @@
+# Character Rotation by MadMike
+# Hold Left or Right on the character selection screen to turn the model.
+# Restart D2RLoader after changing these settings.
+[character-rotation]
+enabled = true
+degrees_per_second = 90.0
+
+# Configuration editor metadata; this is not the plugin's enable setting.
+[iht]
+exclude = false
