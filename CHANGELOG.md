@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- Source downloads now build and package through the documented CMake project.
+
 ## 1.0.0 — 2026-12-17
 
 - Rotate the selected character with Left and Right Arrow keys.

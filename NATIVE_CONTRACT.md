@@ -1,7 +1,7 @@
 # Native model rotation contract
 
 Original maintained source: Character Rotation Plugin. Author: MadMike.
-Release: 1.0.0. Audited instructions: D2R 3.4.95032 / D2RLoader 1.4.1.
+Release: 1.0.1. Audited instructions: D2R 3.4.95032 / D2RLoader 1.4.1.
 
 One SDK inline hook wraps the native HDCharacterSelectorWidget update entry at
 RVA `0x627D90`. It forwards the original once, preserving its return value.
@@ -64,5 +64,6 @@ opposite keys, reset/transition/focus/error paths, and verify exact forwarding,
 widget-byte preservation, handle cleanup and no configuration writes. They do
 not independently establish visible native behavior. On 2026-12-17 the user
 confirmed that native rotation works perfectly. Broader individual matrix
-checks were not separately enumerated. The public release changes only
-version metadata and documentation from that confirmed candidate.
+checks were not separately enumerated. Version 1.0.1 changes build/resource packaging, version metadata and
+documentation. Runtime source is identical apart from its version string; all
+nine native witnesses and both hook sites are unchanged.
