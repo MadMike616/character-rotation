@@ -1,0 +1,25 @@
+{
+  "version": "@PROJECT_VERSION@",
+  "target": { "os": "windows", "arch": "x64", "configuration": "@CMAKE_BUILD_TYPE@" },
+  "sdk": {
+    "version": "@SDK_VERSION@",
+    "revision": "@CHARACTER_ROTATION_SDK_REVISION@",
+    "abi": @ABI_VERSION@
+  },
+  "toolchain": {
+    "compiler": { "id": "@CMAKE_CXX_COMPILER_ID@", "version": "@CMAKE_CXX_COMPILER_VERSION@" },
+    "cmake": "@CMAKE_VERSION@",
+    "ninja": "@NINJA_VERSION@",
+    "windows_sdk": "@WINDOWS_SDK_VERSION@",
+    "language": "C++20",
+    "runtime": "static MSVC Release (/MT)",
+    "fallback": null,
+    "preset": "windows-x64-release",
+    "commands": [
+      "cmake --preset windows-x64-release",
+      "cmake --build --preset windows-x64-release",
+      "ctest --preset windows-x64-release",
+      "cpack --preset windows-x64-release"
+    ]
+  }
+}

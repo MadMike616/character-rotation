@@ -1,3 +1,4 @@
+#include "character_rotation_version.h"
 #include <D2RLPlugin/api.h>
 #include <Windows.h>
 #include "rotation.h"
@@ -160,7 +161,7 @@ D2RL::SharedEvents::UiMessageAction __cdecl UiMessage(const D2RL::PluginContext*
 }
 constexpr D2RL::PluginInfo Info{
     .infoSize=D2RL::PluginInfoSize,.abiVersion=D2RL_PLUGIN_ABI_VERSION,
-    .id="character-rotation",.name="Character Rotation",.version="1.0.1",.author="MadMike",
+    .id="character-rotation",.name="Character Rotation",.version=CHARACTER_ROTATION_VERSION,.author="MadMike",
     .description="Turn the selected character with the left and right arrow keys.",
     .flags=D2RL::PluginFlags::Client|D2RL::PluginFlags::ModScopedOnly|D2RL::PluginFlags::NativeHooks,
 };

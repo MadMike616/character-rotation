@@ -52,6 +52,7 @@ void Check(bool ok,const char* message) {
 }
 bool Near(float a,float b) { return std::fabs(a-b)<0.001f; }
 std::vector<unsigned char> native;
+bool capturedNative{};
 std::string config="[character-rotation]\nenabled = true\ndegrees_per_second = 90.0\n[iht]\nexclude = false\n";
 bool selector=true,modal=false,queryFailure=false,byteFailure=false,serviceFailure=false,installFailure=false;
 int updates{},installs{},writes{},lookups{},releases{},registrations{};
@@ -70,8 +71,14 @@ bool __cdecl Config(const D2RL::PluginContext*,char* out,uint32_t size,uint32_t*
 }
 bool __cdecl Write(const D2RL::PluginContext*,const char*) noexcept { ++writes; return false; }
 bool __cdecl Bytes(const D2RL::PluginContext*,uint64_t rva,const void* bytes,uint32_t size) noexcept {
-    return !byteFailure&&rva>=0x1000&&rva-0x1000+size<=native.size()
+    if(byteFailure) return false;
+    if(capturedNative) return rva>=0x1000&&rva-0x1000+size<=native.size()
         &&std::memcmp(native.data()+rva-0x1000,bytes,size)==0;
+    // Public test: mock SDK admission, not independent evidence of game bytes.
+    for(const auto& guard:Native::Guards)
+        if(rva==guard.rva&&size==guard.bytes.size())
+            return std::memcmp(guard.bytes.data(),bytes,size)==0;
+    return false;
 }
 bool __cdecl Install(const D2RL::PluginContext*,const D2RL::InlineHookRegistration* hook) noexcept {
     ++installs;
@@ -132,9 +139,13 @@ void TickFrame(unsigned milliseconds=50) { tick+=milliseconds; Check(Update(widg
 }
 int main(int argc,char** argv) {
     using namespace Fixture;
-    Check(argc==2,"native capture argument");
-    std::ifstream input(argv[1],std::ios::binary);
-    native.assign(std::istreambuf_iterator<char>(input),{}); Check(native.size()==30076928,"reviewed capture size");
+    Check(argc==1||argc==2,"optional native capture argument");
+    capturedNative=argc==2;
+    if(capturedNative) {
+        std::ifstream input(argv[1],std::ios::binary);
+        native.assign(std::istreambuf_iterator<char>(input),{});
+    }
+    Check(!capturedNative||native.size()==30076928,"reviewed capture size when supplied");
     Settings parsed;
     Check(ParseSettings(config,parsed)&&parsed.enabled&&Near(parsed.speed,90),"defaults");
     Check(ParseSettings("[character-rotation]\nenabled=false\ndegrees_per_second=15\n[iht]\nexclude=true",parsed)&&!parsed.enabled,"IHT true accepted");
@@ -185,5 +196,6 @@ int main(int argc,char** argv) {
     RotationState longRun; longRun.Advance(1,1,1,false,true,360);
     for(uint64_t t=51;t<500001;t+=50) Check(std::isfinite(longRun.Advance(1,1,t,false,true,360))&&std::fabs(longRun.angle)<=180,"bounded repeated rotations");
     D2RLoaderUnloadPlugin();
+    std::printf("Profile admission: %s.\n",capturedNative?"private native capture":"mocked SDK");
     std::printf("PASS: %u assertions; production load/update/input/lifecycle, native guards, configuration and widget preservation.\n",checks);
 }

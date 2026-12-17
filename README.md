@@ -4,7 +4,7 @@ Turn your character model with **Left Arrow** and **Right Arrow** on the
 character selection screen. Hold either key to rotate, then release it to
 keep the viewing angle. Holding both keys stops rotation.
 
-**Version 1.0.1 · By MadMike · MIT License**
+**Version 1.0.2 · By MadMike · MIT License**
 
 The default speed is 90 degrees per second, so a full turn takes four seconds.
 Rotation is temporary and resets when the selector model is recreated or you
@@ -59,7 +59,7 @@ removed if no longer wanted.
 
 The plugin uses the game's model transform and animation path. It does not
 replace model assets or change position/scale. The release preserves the
-runtime behavior of the in-game-tested candidate. Version 1.0.1 uses the
+runtime behavior of the in-game-tested candidate. Version 1.0.2 uses the
 standard CMake source build and SDK configuration-resource pipeline.
 
 10,082 headless assertions cover production load/update/input callbacks,
@@ -70,32 +70,19 @@ shared input channels are documented in [HOOK_INVENTORY.md](HOOK_INVENTORY.md).
 
 ## Building
 
-Use CMake 3.29 or newer and an x64 Visual Studio Native Tools Command Prompt.
-The project fetches the pinned official
-[PluginSDK 0.5.0](https://github.com/D2RLoader/PluginSDK) (ABI 5). With Ninja
-available in that prompt, build outside the source folder:
+See [BUILD.md](BUILD.md) in the repository or verified source ZIP for prerequisites,
+pinned dependency restoration, generated inputs, tests and release packaging.
+From an x64 Visual Studio Developer Command Prompt, run:
 
 ```text
-cmake -S . -B ../build-character-rotation -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build ../build-character-rotation
+cmake --preset windows-x64-release
+cmake --build --preset windows-x64-release
+ctest --preset windows-x64-release
+cpack --preset windows-x64-release
 ```
 
-For a Visual Studio generator, use the same source/build directories and
-`cmake --build ../build-character-rotation --config Release`. Create the
-installation ZIP with the CMake `package` target in the Release build directory.
-The package contains the DLL, documentation and licenses; defaults are embedded
-and no separate generated TOML is installed.
-
-The build uses C++20, `/O2 /MT /DNDEBUG /W4 /WX` and `user32.lib`. The SDK
-snapshot used for this release is official commit
-`8d6bf3633554800f0f870d9ae84fc1935ce223a3`.
-Generated native guards are checked in, so normal builds do not need a capture.
-The optional generator and headless tests use a retained audited code capture,
-which is not distributed. See [NATIVE_CONTRACT.md](NATIVE_CONTRACT.md).
-
-The optional regression is enabled with `CHARACTER_ROTATION_BUILD_TESTS=ON`
-and `CHARACTER_ROTATION_NATIVE_CAPTURE=<audited-text-capture>`. Build and run
-it with `ctest --test-dir <build-directory> --output-on-failure`.
+The public regression needs no game capture. Optional native-capture checks and
+the scope of the earlier user-run game confirmation are documented separately.
 
 ## Attribution
 

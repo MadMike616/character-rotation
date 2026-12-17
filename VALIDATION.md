@@ -1,44 +1,35 @@
-# Validation — 1.0.1
+# Validation — 1.0.2
 
-Verified 2026-12-17. Author: MadMike. Original maintained source: this folder.
+Author: MadMike. Original maintained source: this folder. The release manifest
+records the full final commit, actual toolchain, artifact hashes and results.
+See BUILD.md for maintained commands and optional inputs.
 
-- MSVC x64 Release build passes with C++20, `/O2 /MT /DNDEBUG /W4 /WX`.
-- Windows FileVersion and ProductVersion are `1.0.1`; Author and
-  CompanyName are MadMike; Windows debug flag is clear.
-- The exported loader metadata reports `character-rotation`, Character Rotation,
-  version `1.0.1`, author MadMike and ABI 5. All reserved fields are zero.
-- The only three DLL exports are the standard metadata/load/unload entry points.
-  Resource 1001 is ABI 5; resource 1002 exactly matches the source TOML, including
-  `[iht].exclude = false`.
-- 10,082 headless assertions pass against production callbacks and the retained
-  native code capture. They cover key holding, opposite keys, modifiers, native
-  field preservation (including nested animation changes), dialogs/focus,
-  parent visibility, game transitions, service/hook/byte-check failures,
-  configuration validation, bounded rotation and widget handle cleanup.
-- Installed DLL and owned documents are compared with the source/build by
-  SHA-256. Existing active IHT exclusion choices are preserved; saved IHT copies removed
-  at the user's request are not recreated.
-  Existing changed installed files are backed up before replacement.
-- The installable ZIP includes the Release DLL, documentation and licenses;
-  generated TOML defaults are excluded.
+The release workflow verifies a Release build from the actual source ZIP,
+extracted into a clean directory without project Git metadata. Only the public,
+exactly pinned SDK is restored. CTest runs 10,082 public assertions against
+production callbacks and mocked services. Optional private-capture testing is
+reported separately and checks the nine retained native instruction spans.
 
-Headless tests use private buffers and mocked window/SDK services. The verifier
-loads only this DLL in its own process to read constant metadata, without
-calling its plugin-load function. Neither the game nor D2RLoader was launched.
-No saves, game-data files or other plugin settings were changed.
+Binary verification checks Windows x64, FileVersion/ProductVersion 1.0.2,
+MadMike author/company, clear debug flag, loader ID/version/ABI, reserved fields,
+exactly three loader exports, no Debug runtime imports, ABI resource 1001 and
+config resource 1002 matching the source template. Archive verification compares
+the complete declared inventory and every packaged byte with verified outputs.
+SHA256SUMS includes every published payload and the release manifest.
 
-On 2026-12-17, the user confirmed that the tested candidate works perfectly.
-The loader/plugin logs independently confirm its successful load. This release
-retains that runtime behavior and all nine native witnesses. CMake now builds
-the DLL/tests and embeds configuration through the SDK helper. Individual checks in the broader matrix were not
-separately reported.
+No game or D2RLoader is launched by these checks. On 2026-12-17 the user confirmed
+that the original tested candidate works perfectly. Runtime logic, two hook sites
+and all nine witnesses remain unchanged; only the generated version reference
+changes in production C++/resources. A new 1.0.2 game session and individual
+checks in the broader matrix have not been separately reported. TESTING.md gives
+the user-run procedure.
 
-Optimization review found no worthwhile runtime changes for this small plugin.
-CMake disables unused C++ module scanning, avoiding a second compiler pass per
-source file while keeping the same compiler options and regression coverage.
-No diagnostic traces are present in the shipping source/binary. Intended startup
-and actionable error messages are retained.
+Optimization review found no worthwhile runtime changes. Unused C++ module
+scanning remains disabled. No temporary diagnostic traces ship; intended startup
+and actionable failure messages remain.
 
-The CMake build, CTest regression, CPack installation archive and embedded
-configuration are verified before publication. No batch build helper is
-present in the current source or installation archive.
+Installed changed files are backed up before synchronization. Configuration and
+user data are preserved, including active IHT exclusion choices and user-deleted
+IHT copies. Embedded defaults retain exclude=false. No saves, game-data files or
+other plugin settings are part of this update. No batch build helper is included
+in source or runtime packages.

@@ -6,9 +6,9 @@
 |---|---|
 | Plugin name | Character Rotation |
 | Plugin ID | character-rotation |
-| Release version | 1.0.1 |
+| Release version | 1.0.2 |
 | Inventory updated | 2026-12-17 |
-| Source revision | Release 1.0.1 runtime source SHA-256 c8ff3628996146d730d0919b0da82db58e2deb617367804fef08166fcc92a565 |
+| Source revision | Release tag v1.0.2; full final commit recorded in release-manifest.json |
 | D2R build(s) audited | D2R 3.4.95032 / D2RLoader 1.4.1 retained code capture; native rotation confirmed by the user on 2026-12-17 |
 | D2RLoader SDK / Plugin ABI | SDK 0.5.0 / ABI 5 |
 | Audit status | Complete |
@@ -42,8 +42,8 @@ are ordinary Win32 API calls.
 Complete source-site audit; native rotation was confirmed working by the user.
 Release review: H-01 and H-02, their spans and all nine instruction witnesses
 are unchanged from the confirmed testing.1 build. No additional hook or native
-access was added. Version 1.0.1 uses CMake and SDK configuration-resource generation. H-01,
-H-02 and all nine native witnesses are verified unchanged from 1.0.0. Shared OS
+access was added. Version 1.0.2 adds portable presets, clean-export packaging and release provenance.
+H-01, H-02 and all nine native witnesses are unchanged from 1.0.1. Shared OS
 input channels do not establish compatibility. The loader's existing selector
 wrapper/vtable and the native transform entry are not changed. Gear Dye Preview's
 eight color CALL replacements do not overlap this plugin's one native entry or

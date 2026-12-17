@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-17
+
+- Add a complete, verified source download and release checksums/provenance.
+- Keep character rotation behavior and existing settings unchanged.
+
 ## 1.0.1 — 2026-12-17
 
 - Source downloads now build and package through the documented CMake project.
