@@ -1,11 +1,11 @@
 [
+  ".gitattributes",
   ".gitignore",
   "BUILD.md",
   "CHANGELOG.md",
   "CMakeLists.txt",
   "CMakePresets.json",
   "HOOK_INVENTORY.md",
-  "HOOK_INVENTORY_TEMPLATE.md",
   "LICENSE",
   "NATIVE_CONTRACT.md",
   "README.md",
